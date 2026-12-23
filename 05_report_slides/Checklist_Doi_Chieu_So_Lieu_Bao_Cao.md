@@ -98,6 +98,11 @@
       - **Chạy lại sau R2–R4 (`19/12`, R5.1):** `01` `10`, `02` `23`, `03` `27`, `04` `9`, `05` `12`; tổng **`81/81` OK, `0` skip**. `verify_submission_package.py`: `7 PASS`, `0 WARN`, `2 PENDING` (hai video `.mp4`), `0 FAIL`; SHA-256 khớp `89` tệp, PDF `62` trang, `44` bookmark, deck `26` slide.
       - **Lượt KNN chuẩn:** xem dòng Bảng 3.11/3.12 (trung vị 3 `run_id`); chờ Khang xác nhận.
       - **Việc còn lại ngoài quyền người rà soát:** `benchmark_summary_pems_bay.md` và `benchmark_scaling_pandas_vs_spark.py` vẫn làm tròn theo số nhị phân (`0.015`, `0.124`, `4.179`, `> 3217`); cần Duy quyết định sửa hàm định dạng (làm tròn nửa lên) và sinh lại bản tóm tắt. `04_hcm_dashboard/nghiem_thu_dashboard.md` dòng 100 còn nhắc cách làm tròn cũ của bảng §3.3 (số lưu trữ ngày `14/12`).
+   10. **Đối chiếu lại toàn bộ số liệu với CSV/JSON (`20–21/12/2026`, Nguyễn Duy Khang):**
+      - **Khớp nguồn:** Bảng 3.2, 3.3, 3.7–3.13, slide 13–20, Open-Meteo, đồ thị Hàng Xanh và kiểm toán GIGO thô; mốc KNN chuẩn tính lại từ 3 `run_id` (`lat_mean_ms`) ra `0,204 ms / 113×` (METR-LA) và `0,516 ms / 158×` (PEMS-BAY).
+      - **Môi trường đo:** cột `java` trong `benchmark_results.csv` (lượt `2befd6f5`, `aarch64`) ghi `openjdk 11.0.33.1`; `spark_tuning_results.csv`/`spark_tuning_sweep.csv` ghi `total_ram_gb = 7.75`; lượt mở rộng `19/12` dùng Java `17.0.9`, PySpark `3.5.10`, 16 CPU. Quyển §3.1.2, slide 16 và kịch bản 26 slide trên `main` (commit `4324650`) đã ghi đúng; bổ sung tương tự cho bản thảo Chương 3 (Java 11/17, PySpark `3.5.9–3.5.10`, máy 16 CPU).
+      - **Số trang:** PDF nộp sau commit `4324650` có `64` trang (đếm bằng PyMuPDF); sửa `Đánh giá tình trạng đồ án.md` (còn ghi `62`).
+      - **Slide 13, 19, 24 (`21/12`):** tỷ lệ ứng viên Spark LSH ở r = 2, 4, 8 (lượt `25/11`, L = 8, 12D) là `65%` (METR-LA, r = 2) đến `97,3%` (PEMS-BAY, r = 8), nên sửa `82%–97%` thành `65%–97%` (khoảng `82%–97%` chỉ đúng cho PEMS-BAY); quyển §3.4 đã ghi đủ từng mốc. Slide 13 ghi độ trễ `281–1.452 ms`, ghép mốc `281,4 ms` của lượt sơ bộ r = 4 với bảng chính; nay thống nhất `316–1.452 ms` theo Bảng 3.12 và slide 19. Slide 20 trên `main` đã bỏ chữ "trần" và ghi rõ nprobe = 16. Sinh lại deck (diff văn bản chỉ gồm các dòng trên), chép sang `02 Trình bày/`, sửa kịch bản slide 13 và xuất lại `.docx` bằng pandoc.
 
 ---
 

@@ -21,9 +21,10 @@
 | **Khí tượng `Open-Meteo`** (TP.HCM) | `90` ngày (`16/08–13/11/2026`) × 24h = **`2.160`** bản ghi | CSV `2.160` dòng (`4` biến khí tượng) | Múi giờ `Asia/Ho_Chi_Minh`; `898` giờ mưa; làm lớp bối cảnh GIS KB4 (**không ghép chéo OLS**) |
 
 ### 3.1.2. Kiểm định môi trường và Tinh chỉnh cấu hình Spark Tuning (`[K1]`, `[K4]`)
-Môi trường thực thi được kiểm chứng `6/6 PASS` qua [spark_env_check.py](../02_pyspark_gigo/spark_env_check.py) ([ENV_SETUP.md](../02_pyspark_gigo/ENV_SETUP.md)): Python 3.10–3.12, OpenJDK 17.0.21, PySpark 3.5.9, PyArrow 25.0.1–26.0.1, Pandas 2.3.3, FAISS CPU 1.16.0. Thông số phần cứng theo từng kịch bản:
-* **Kịch bản Benchmark Pandas vs. PySpark (`[D3]`):** Máy `aarch64`, 4 CPU logic, 3,82 GB RAM (`--mem-limit-mb` kiểm soát ngưỡng tràn bộ nhớ).
-* **Kịch bản Tuning Spark & Sơ bộ LSH/FAISS (`[K4]`, `[K6]`):** Máy VM Ubuntu 24.04 x86_64, 6 vCPU, 7,75 GiB RAM (đã nâng cấp lên 16 GB / 15 GiB cho mẻ Tuần 7).
+Môi trường thực thi được kiểm chứng `6/6 PASS` qua [spark_env_check.py](../02_pyspark_gigo/spark_env_check.py) ([ENV_SETUP.md](../02_pyspark_gigo/ENV_SETUP.md)): Python 3.10–3.12, PySpark 3.5.9–3.5.10, Java 11/17, PyArrow 25.0.1–26.0.1, Pandas 2.3.3, FAISS CPU 1.16.0. Thông số phần cứng theo từng kịch bản:
+* **Kịch bản Benchmark Pandas vs. PySpark (`[D3]`):** Máy `aarch64`, 4 CPU logic, 3,82 GB RAM, OpenJDK 11.0.33, PySpark 3.5.9 (`--mem-limit-mb` kiểm soát ngưỡng tràn bộ nhớ).
+* **Kịch bản Tuning Spark & Sơ bộ LSH/FAISS (`[K4]`, `[K6]`):** Máy VM Ubuntu 24.04 x86_64, 6 vCPU, 7,75 GiB RAM, OpenJDK 17.0.21, PySpark 3.5.9 (đã nâng cấp lên 16 GB / 15,6 GiB cho mẻ Tuần 7).
+* **Kịch bản 3 mở rộng IVF và đồ thị 24D:** Máy x86_64, 16 CPU logic, 15,69 GB RAM, Java 17.0.9, PySpark 3.5.10.
 
 Theo kết quả quét tham số tại [spark_tuning.py](../02_pyspark_gigo/spark_tuning.py) (`spark_tuning_results.csv`, Run `4f0bc93b` qua 4 lát cắt `1M → 16,94M` dòng `PEMS-BAY`, median 3 lần đo), cấu hình **`tuned`** (`shuffle.partitions = 48 = 8 × số lõi`, `AQE = true`, `advisoryPartitionSizeInBytes = 16m`, `KryoSerializer`, Arrow bật + tắt fallback) khắc phục điểm nghẽn 8 partition cố định của `k1_baseline`: ở mốc `16,94M` dòng, nhanh hơn **`1,18×–1,33×`** và giảm RAM đỉnh **`31–40%`** (`export_windows` từ `47,75s / 5.273 MB` xuống `36,00s / 3.504 MB`, xem [Hình 3.1](./figures/fig_3_5_spark_tuning_scaling.png)). Kết quả quét số partition (`spark_tuning_sweep.csv`: `24 / 48 / 96 / 200`) xác nhận mốc `48` đạt tốc độ và RAM tối ưu cho hai tác vụ `vectorize_windows` (`10,21s / 2.643 MB`) và `export_windows` (`34,15s / 3.728 MB`).
 

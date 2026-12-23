@@ -260,7 +260,7 @@ SPEAKER_NOTES: dict[int, str] = {
     10: "Trình bày: Phạm Thành Trung\n- Trình bày mô hình hồi quy OLS và 4 điều kiện đồng bộ không–thời gian cần thỏa khi ghép dữ liệu mưa và tốc độ.\n- Nêu lý do tách hoàn toàn dữ liệu Mỹ (2012/2017) và thời tiết Hàng Xanh (2026), chỉ dùng Open-Meteo làm lớp bối cảnh GIS.",
     11: "Trình bày: Phạm Thành Trung\n- Giới thiệu đồ thị có hướng Hàng Xanh (20 nút, 37 cung trong đó 9 cung 1 chiều) và ma trận Gaussian W (σ = 626,83 m, 33,8% ô khác 0) ở Hình 2.\n- Nêu công thức ghép vector +graph 24D: nối 12 bước tự thân với 12 bước trung bình trọng số láng giềng 1-hop (bỏ tự vòng W_ii = 0).",
     12: "Trình bày: Nguyễn Duy Khang\n- Trình bày vector cửa sổ trượt 12D (span 55 phút) và độ phức tạp O(N·d) của tìm kiếm vét cạn.\n- Phân tích lỗi triệt tiêu số học float32 trong IndexFlatL2 (sai số ~2,4×10⁻³ mph² làm đảo top-10) và 3 bước khắc phục: đối chiếu float64, tịnh tiến center(), tinh lọc refine_fp64 trên 4k ứng viên.",
-    13: "Trình bày: Nguyễn Duy Khang\n- Giải thích hàm băm p-ổn định và AND/OR trong lý thuyết. Nêu Spark dùng vector chiếu đơn vị và chỉ khuếch đại OR.\n- Trên bộ thử 12D, tỷ lệ ứng viên đạt 82–97% ở r = 2, 4, 8. Lượt similarity join cũ hết bộ nhớ tại 1,41M vector.",
+    13: "Trình bày: Nguyễn Duy Khang\n- Giải thích hàm băm p-ổn định và AND/OR trong lý thuyết. Nêu Spark dùng vector chiếu đơn vị và chỉ khuếch đại OR.\n- Trên bộ thử 12D, tỷ lệ ứng viên đạt 65–97% ở r = 2, 4, 8. Lượt similarity join cũ hết bộ nhớ tại 1,41M vector.",
     14: "Trình bày: Nguyễn Duy Khang\n- Tóm tắt cơ chế phân vùng Voronoi của IVF-Flat/IVF-PQ và đồ thị phân tầng HNSW.\n- Làm rõ bảng so sánh bộ nhớ: Exact KNN dùng Flat fp32 + refine fp64 nên tốn 4Nd byte; IVF-PQ ngoài m byte mã lượng tử còn tốn 8 byte int64 ID mỗi vector nên tốn xấp xỉ N(m + 8) byte.",
     15: "Trình bày: Phạm Thành Trung\n- Tổng hợp 4 nguồn dữ liệu thực nghiệm trong Bảng 3: METR-LA (9,8 MiB Parquet), PEMS-BAY (25,4 MiB Parquet), đồ thị Hàng Xanh và 90 ngày mưa Open-Meteo.",
     16: "Trình bày: Phạm Thành Trung\n- Trình bày 3 môi trường đo kiểm (nêu rõ máy mở rộng dùng PySpark 3.5.10).\n- Phân tích Hình 3 (tinh chỉnh 48 partitions giảm 25% thời gian và 34% RAM đỉnh ở export_windows) và Bảng 4 (Parquet trung gian + PyArrow giải quyết OOM trên 16,92M vector).",
@@ -1099,9 +1099,9 @@ def build_slide_content(slide_num: int, slide):
             slide, 6.95, 2.70, 5.55, 4.00,
             tag="N11_S13_SPARK", heading="Giới hạn Spark MLlib BRP-LSH (chỉ OR, K = 1)",
             lines=[
-                "Thiếu pha AND (K = 1): ở d = 12, P_cand(D) = 1 − (1 − p(D))^L tăng cao cho cả điểm xa → giữ 82%–97% ứng viên (r = 2, 4, 8) và 82%–90% (r = 4) dù N tăng 141×.",
+                "Thiếu pha AND (K = 1): ở d = 12, P_cand(D) = 1 − (1 − p(D))^L tăng cao cho cả điểm xa → giữ 65%–97% ứng viên (r = 2, 4, 8) và 82%–90% (r = 4) dù N tăng 141×.",
                 "Spark dùng vector chiếu đơn vị và không dùng độ lệch b. Xác suất p(D) ở cột lý thuyết áp dụng cho hàm băm Datar.",
-                "approxNearestNeighbors tạo 1 Spark job cho mỗi truy vấn (281–1.452 ms); approxSimilarityJoin tràn RAM driver ở 1,41M vector.",
+                "approxNearestNeighbors tạo 1 Spark job cho mỗi truy vấn (316–1.452 ms); approxSimilarityJoin tràn RAM driver ở 1,41M vector.",
             ],
             accent=C_ACCENT_WARN, heading_pt=13.5, body_pt=12.8, space_after_pt=6.5,
         )
@@ -1226,7 +1226,7 @@ def build_slide_content(slide_num: int, slide):
             body_sh,
             [
                 "Chịu tải (stride = 1, chia ngẫu nhiên, 200 truy vấn): trung vị 3 lượt cùng cấu hình M=32, efC=40, efS=64. HNSW đạt 0,204 ms trên 6,28M METR-LA (113×) và 0,516 ms trên 16,92M PEMS-BAY (158× so với Exact KNN).",
-                "Spark BRP-LSH (stride = 12): đạt Recall ≥ 0,90 cần giữ ≥ 57% ứng viên (82%–97% với r = 2, 4, 8; 82%–90% ở r = 4), trễ 316–1.452 ms; cache bảng băm tới 3.347,7 MiB và similarity join OOM ở 1,41M.",
+                "Spark BRP-LSH (stride = 12): đạt Recall ≥ 0,90 cần giữ ≥ 57% ứng viên (65%–97% với r = 2, 4, 8; 82%–90% ở r = 4), trễ 316–1.452 ms; cache bảng băm tới 3.347,7 MiB và similarity join OOM ở 1,41M.",
                 "Trên bản sạch, Recall@10 lần lượt là 0,998 (METR-LA) và 0,990 (PEMS-BAY). Các cửa sổ liền kề ở stride = 1 có thể trùng 11/12 mốc. Slide 20 trình bày phép đo chia theo thời gian có vùng đệm.",
             ],
             font_pt=12.0,
@@ -1364,7 +1364,7 @@ def build_slide_content(slide_num: int, slide):
             ),
             (
                 "2. Giới hạn Spark BRP-LSH (K = 1)",
-                "Thiếu khuếch đại AND làm tỷ lệ ứng viên ở 12 chiều còn cao (82%–97% với r = 2, 4, 8) và tràn RAM driver khi similarity join trên quy mô triệu vector.",
+                "Thiếu khuếch đại AND làm tỷ lệ ứng viên ở 12 chiều còn cao (65%–97% với r = 2, 4, 8) và tràn RAM driver khi similarity join trên quy mô triệu vector.",
                 "2. Chỉ mục lai IVF-PQ + tinh lọc",
                 "Thử tầng tinh lọc IndexRefineFlat hoặc tăng số đoạn PQ. Đo lại Recall@10, độ trễ và bộ nhớ để chọn cấu hình.",
             ),

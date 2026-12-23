@@ -5,7 +5,7 @@
 **Nhóm:** Nhóm 11 — Phân tích dữ liệu lớn
 **Ngày đánh giá:** 13/12/2026
 
-> **Tệp lưu trữ.** Nội dung phản ánh tình trạng ngày `13/12/2026` (kể cả số `28/28` test). Số hiện hành ngày `19/12/2026`: `69/69` ở `01`–`04`, `81/81` khi thêm `05`, 0 skip, PDF `62` trang, `26` slide (xem `AGENTS.md` §11). Không dùng tệp này làm nguồn số liệu.
+> **Tệp lưu trữ.** Nội dung phản ánh tình trạng ngày `13/12/2026` (kể cả số `28/28` test). Số hiện hành ngày `20/12/2026`: `69/69` ở `01`–`04`, `81/81` khi thêm `05`, 0 skip, PDF `64` trang, `26` slide (xem `AGENTS.md` §11). Không dùng tệp này làm nguồn số liệu.
 **Hạn nộp:** 20/12/2026
 **Mức hoàn thành tổng thể ước tính:** **khoảng 87%**
 
