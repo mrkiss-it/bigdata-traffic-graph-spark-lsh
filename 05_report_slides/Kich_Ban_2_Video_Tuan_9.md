@@ -163,8 +163,7 @@
      bash 05_report_slides/video_tools/ghep_video.sh \
        -o "Nộp đồ án cuối kỳ - Nhóm 11/02 Trình bày/Video Trình bày Đồ án - Nhóm 11.mp4" \
        01_Hon_S1-7.mp4 02_Khang_S8.mp4 03_Trung_S9-11.mp4 04_Khang_S12-14.mp4 \
-       05_Trung_S15.mp4 06_Duy_S16.mp4 07_Trung_S17.mp4 08_Duy_S18.mp4 \
-       09_Khang_S19-20.mp4 10_Trung_S21.mp4 11_Duy_S22-24.mp4 12_Hon_S25.mp4 13_Duy_S26.mp4
+       05_Trung_S15-17.mp4 06_Duy_S18.mp4 07_Khang_S19-20.mp4 08_Duy_S21-26.mp4
      ```
 2. **Quay Video Demo (`10–15 phút`):**
    - Quay 1 mạch bằng OBS (`1920×1080`, `30 fps`), có thể chạy qua `ghep_video.sh` với 1 clip để chuẩn hóa âm lượng `-16 LUFS` và `faststart` rồi lưu đúng vào:

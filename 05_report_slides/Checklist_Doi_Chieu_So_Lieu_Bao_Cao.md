@@ -103,6 +103,12 @@
       - **Môi trường đo:** cột `java` trong `benchmark_results.csv` (lượt `2befd6f5`, `aarch64`) ghi `openjdk 11.0.33.1`; `spark_tuning_results.csv`/`spark_tuning_sweep.csv` ghi `total_ram_gb = 7.75`; lượt mở rộng `19/12` dùng Java `17.0.9`, PySpark `3.5.10`, 16 CPU. Quyển §3.1.2, slide 16 và kịch bản 26 slide trên `main` (commit `4324650`) đã ghi đúng; bổ sung tương tự cho bản thảo Chương 3 (Java 11/17, PySpark `3.5.9–3.5.10`, máy 16 CPU).
       - **Số trang:** PDF nộp sau commit `4324650` có `64` trang (đếm bằng PyMuPDF); sửa `Đánh giá tình trạng đồ án.md` (còn ghi `62`).
       - **Slide 13, 19, 24 (`21/12`):** tỷ lệ ứng viên Spark LSH ở r = 2, 4, 8 (lượt `25/11`, L = 8, 12D) là `65%` (METR-LA, r = 2) đến `97,3%` (PEMS-BAY, r = 8), nên sửa `82%–97%` thành `65%–97%` (khoảng `82%–97%` chỉ đúng cho PEMS-BAY); quyển §3.4 đã ghi đủ từng mốc. Slide 13 ghi độ trễ `281–1.452 ms`, ghép mốc `281,4 ms` của lượt sơ bộ r = 4 với bảng chính; nay thống nhất `316–1.452 ms` theo Bảng 3.12 và slide 19. Slide 20 trên `main` đã bỏ chữ "trần" và ghi rõ nprobe = 16. Sinh lại deck (diff văn bản chỉ gồm các dòng trên), chép sang `02 Trình bày/`, sửa kịch bản slide 13 và xuất lại `.docx` bằng pandoc.
+   11. **Rà lại lần cuối với `knn_lsh_faiss_results.csv` (`25/12/2026`, Nguyễn Duy Khang):**
+      - **Slide 13 và 19:** độ trễ truy vấn đơn Spark LSH sửa `316–1.452 ms` thành `226–1.452 ms`. Mốc `316 ms` (METR-LA, r = 0,5, L = 16) chỉ đạt Recall `0,843`, trong khi slide 19 nói về Recall ≥ 0,90. Mốc thấp nhất đạt ngưỡng này trên dữ liệu thô toàn tập là `225,7 ms` (METR-LA, r = 2, L = 8, Recall `0,940`, lượt `20261125T174133Z`). Mục này thay cho cách ghi ngày `21/12` ở trên; Bảng 3.12 không đổi.
+      - **Quyển §3.4.3:** câu "ít nhất 81% tập chỉ mục" ghi thêm phạm vi lượt sơ bộ (L = 8), vì Bảng 3.12 có cấu hình đạt Recall `0,973` với `63,6%` ứng viên (PEMS-BAY, r = 0,5, L = 16).
+      - **Bảng 3.14:** tỷ lệ ứng viên HNSW trên PEMS-BAY sạch là `0,113%` (CSV: `0.001125`, làm tròn nửa lên), trước đó ghi `0,112%`.
+      - **`Kich_Ban_2_Video_Tuan_9.md`:** tên clip trong lệnh ghép video sửa theo phân công slide hiện tại (Trung 15–17, Duy 18 và 21–26).
+      - **Tệp sinh lại:** deck chạy từ `update_final_slides.py`; `.docx` của quyển cập nhật đúng hai chỗ trên, nội dung trùng bản sinh từ `populate_report_docx.py`; kịch bản video xuất lại bằng pandoc. `[PENDING]` PDF của quyển chưa xuất lại vì máy này không có Word, nên vẫn còn hai chỗ cũ ở §3.4.3 và Bảng 3.14.
 
 ---
 

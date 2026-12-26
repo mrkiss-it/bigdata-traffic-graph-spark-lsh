@@ -1574,7 +1574,7 @@ def build_report():
 
     b3.add_heading("Phân tích độ nhạy siêu tham số HNSW và giới hạn của Spark BRP-LSH", level=3)
     b3.add_p(
-        "Số liệu ở Bảng 3.9 khớp với phân tích lý thuyết về Spark BRP-LSH tại Mục 2.4.2. Vì chỉ dùng khuếch đại OR (K = 1) trên không gian 12 chiều, tỷ lệ ứng viên hầu như giữ nguyên khi quy mô tăng 141 lần: ở r = 2 là 65% (METR-LA) và 81,5% (PEMS-BAY); ở r = 4 là 82% và 90%; ở r = 8 là 93,3% và 97,3%. Để giữ Recall@10 ≥ 0,95, Spark LSH buộc phải tính khoảng cách trên ít nhất 81% tập chỉ mục. Chi phí lập lịch Spark job đẩy độ trễ truy vấn đơn lên 281–488 ms, trong khi phép nối theo lô phát sinh khoảng 200 × 1,15M cặp ứng viên gây tràn heap JVM trên driver 4 GB tại 1,41M vector; dung lượng bảng băm cũng đạt 1.022,6 MiB (gấp 2,4× HNSW và 15,8× Exact Flat)."
+        "Số liệu ở Bảng 3.9 khớp với phân tích lý thuyết về Spark BRP-LSH tại Mục 2.4.2. Vì chỉ dùng khuếch đại OR (K = 1) trên không gian 12 chiều, tỷ lệ ứng viên hầu như giữ nguyên khi quy mô tăng 141 lần: ở r = 2 là 65% (METR-LA) và 81,5% (PEMS-BAY); ở r = 4 là 82% và 90%; ở r = 8 là 93,3% và 97,3%. Trong lượt sơ bộ này (L = 8), để giữ Recall@10 ≥ 0,95, Spark LSH buộc phải tính khoảng cách trên ít nhất 81% tập chỉ mục. Chi phí lập lịch Spark job đẩy độ trễ truy vấn đơn lên 281–488 ms, trong khi phép nối theo lô phát sinh khoảng 200 × 1,15M cặp ứng viên gây tràn heap JVM trên driver 4 GB tại 1,41M vector; dung lượng bảng băm cũng đạt 1.022,6 MiB (gấp 2,4× HNSW và 15,8× Exact Flat)."
     )
     b3.add_p(
         "Với FAISS HNSW (Bảng 3.10), trên METR-LA 524K cấu hình M = 16 vẫn đạt Recall@10 = 0,993 khi nâng efSearch lên 128. Tuy nhiên, trên tập dày đặc hơn như PEMS-BAY 1,41M vector, mức M = 16 dừng ở Recall@10 = 0,948 dù tăng efSearch = 128 (0,148 ms). Nâng bậc kết nối lên M = 32 khắc phục giới hạn này: đạt Recall@10 = 0,981 tại efSearch = 64 (0,148 ms, khoảng 6.760 truy vấn/giây, nhanh hơn Exact KNN 35× khi chỉ xét 0,10% dữ liệu) và đạt 0,992 tại efSearch = 128 (0,252 ms). Dung lượng đo được của HNSW M = 32 là 430,7 MiB, khớp sát ước tính lý thuyết N · (4d + 8M) = 304 byte/vector ở tầng 0 (409 MiB) cộng khoảng 5,3% cho các tầng trên."
@@ -1686,7 +1686,7 @@ def build_report():
             ["PEMS-BAY sạch (1.241.754)", "Exact KNN (Flat fp32 + lọc fp64)", "1,0000", "100%", "7,263 / 8,585", "0,02", "56,84"],
             ["PEMS-BAY sạch (1.241.754)", "Spark LSH đơn (r=4, L=8)", "1,0000", "87,30%", "525,60 / 567,95", "2,02", "900,10"],
             ["PEMS-BAY sạch (1.241.754)", "Spark LSH nối (N > 600K)", "bỏ qua", "89,46%", "-", "2,02", "900,10"],
-            ["PEMS-BAY sạch (1.241.754)", "FAISS HNSW (M=32, efSearch=64)", "0,9855", "0,112%", "0,116 / 0,148", "25,91", "379,13"],
+            ["PEMS-BAY sạch (1.241.754)", "FAISS HNSW (M=32, efSearch=64)", "0,9855", "0,113%", "0,116 / 0,148", "25,91", "379,13"],
             ["PEMS-BAY sạch (1.241.754)", "FAISS IVF-Flat (nlist=1114, nprobe=16)", "0,9970", "2,407%", "0,268 / 0,424", "9,23", "66,38"],
             ["PEMS-BAY sạch (1.241.754)", "FAISS IVF-PQ (nlist=1114, M=4, nprobe=16)", "0,5950", "2,407%", "0,292 / 0,444", "15,67", "14,28"],
         ],

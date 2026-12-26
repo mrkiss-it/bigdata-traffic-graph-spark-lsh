@@ -11,8 +11,8 @@
 
 ## Công việc cần hoàn thành trong Tuần 9
 
-1. [TODO] Rà lại toàn bộ số benchmark được dùng trong Word/slide/video: dataset, số vector, stride, recall, latency.
-2. [TODO] Xác nhận các cấu hình `skipped/failed` vẫn được ghi chú đúng, không trình bày như kết quả hoàn tất.
+1. [DONE] Rà lại toàn bộ số benchmark được dùng trong Word/slide/video: dataset, số vector, stride, recall, latency.
+2. [DONE] Xác nhận các cấu hình `skipped/failed` vẫn được ghi chú đúng, không trình bày như kết quả hoàn tất.
 3. [TODO] Chốt bảng số liệu benchmark cuối để Hôn khóa tài liệu.
 4. [TODO] Hỗ trợ kiểm tra chéo phần thuật toán khi nhóm dựng video thuyết trình.
 

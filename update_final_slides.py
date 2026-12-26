@@ -1101,7 +1101,7 @@ def build_slide_content(slide_num: int, slide):
             lines=[
                 "Thiếu pha AND (K = 1): ở d = 12, P_cand(D) = 1 − (1 − p(D))^L tăng cao cho cả điểm xa → giữ 65%–97% ứng viên (r = 2, 4, 8) và 82%–90% (r = 4) dù N tăng 141×.",
                 "Spark dùng vector chiếu đơn vị và không dùng độ lệch b. Xác suất p(D) ở cột lý thuyết áp dụng cho hàm băm Datar.",
-                "approxNearestNeighbors tạo 1 Spark job cho mỗi truy vấn (316–1.452 ms); approxSimilarityJoin tràn RAM driver ở 1,41M vector.",
+                "approxNearestNeighbors tạo 1 Spark job cho mỗi truy vấn (226–1.452 ms); approxSimilarityJoin tràn RAM driver ở 1,41M vector.",
             ],
             accent=C_ACCENT_WARN, heading_pt=13.5, body_pt=12.8, space_after_pt=6.5,
         )
@@ -1226,7 +1226,7 @@ def build_slide_content(slide_num: int, slide):
             body_sh,
             [
                 "Chịu tải (stride = 1, chia ngẫu nhiên, 200 truy vấn): trung vị 3 lượt cùng cấu hình M=32, efC=40, efS=64. HNSW đạt 0,204 ms trên 6,28M METR-LA (113×) và 0,516 ms trên 16,92M PEMS-BAY (158× so với Exact KNN).",
-                "Spark BRP-LSH (stride = 12): đạt Recall ≥ 0,90 cần giữ ≥ 57% ứng viên (65%–97% với r = 2, 4, 8; 82%–90% ở r = 4), trễ 316–1.452 ms; cache bảng băm tới 3.347,7 MiB và similarity join OOM ở 1,41M.",
+                "Spark BRP-LSH (stride = 12): đạt Recall ≥ 0,90 cần giữ ≥ 57% ứng viên (65%–97% với r = 2, 4, 8; 82%–90% ở r = 4), trễ 226–1.452 ms; cache bảng băm tới 3.347,7 MiB và similarity join OOM ở 1,41M.",
                 "Trên bản sạch, Recall@10 lần lượt là 0,998 (METR-LA) và 0,990 (PEMS-BAY). Các cửa sổ liền kề ở stride = 1 có thể trùng 11/12 mốc. Slide 20 trình bày phép đo chia theo thời gian có vùng đệm.",
             ],
             font_pt=12.0,
