@@ -57,3 +57,7 @@ Nộp đồ án cuối kỳ - Nhóm 11/03 Sản phẩm/1. Bộ data + code/data/
 Nộp đồ án cuối kỳ - Nhóm 11/03 Sản phẩm/1. Bộ data + code/data/interim/*/selected_windows.csv
 Nộp đồ án cuối kỳ - Nhóm 11/03 Sản phẩm/1. Bộ data + code/data/**/*.crc
 Nộp đồ án cuối kỳ - Nhóm 11/03 Sản phẩm/1. Bộ data + code/data/**/_SUCCESS
+
+# Video & gói nén dung lượng lớn lưu cục bộ (không đưa lên GitHub)
+*.mp4
+*.zip
