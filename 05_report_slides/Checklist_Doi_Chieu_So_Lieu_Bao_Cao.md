@@ -108,7 +108,7 @@
       - **Quyển §3.4.3:** câu "ít nhất 81% tập chỉ mục" ghi thêm phạm vi lượt sơ bộ (L = 8), vì Bảng 3.12 có cấu hình đạt Recall `0,973` với `63,6%` ứng viên (PEMS-BAY, r = 0,5, L = 16).
       - **Bảng 3.14:** tỷ lệ ứng viên HNSW trên PEMS-BAY sạch là `0,113%` (CSV: `0.001125`, làm tròn nửa lên), trước đó ghi `0,112%`.
       - **`Kich_Ban_2_Video_Tuan_9.md`:** tên clip trong lệnh ghép video sửa theo phân công slide hiện tại (Trung 15–17, Duy 18 và 21–26).
-      - **Tệp sinh lại:** deck chạy từ `update_final_slides.py`; `.docx` của quyển cập nhật đúng hai chỗ trên, nội dung trùng bản sinh từ `populate_report_docx.py`; kịch bản video xuất lại bằng pandoc. `[PENDING]` PDF của quyển chưa xuất lại vì máy này không có Word, nên vẫn còn hai chỗ cũ ở §3.4.3 và Bảng 3.14.
+      - **Tệp sinh lại:** deck chạy từ `update_final_slides.py`; `.docx` của quyển cập nhật đúng hai chỗ trên, nội dung trùng bản sinh từ `populate_report_docx.py`; kịch bản video xuất lại bằng pandoc. **Đã hoàn tất (`26/12/2026`):** chạy lại `populate_report_docx.py` trên máy có Word để xuất lại `.docx` và `.pdf` (64 trang, 45 bookmark TOC, 0 lỗi) và đồng bộ sang gói nộp (`verify_submission_package.py --skip-tests`: 9 PASS, 0 FAIL).
 
 ---
 
